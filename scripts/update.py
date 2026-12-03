@@ -7,6 +7,7 @@
   python scripts/update.py                # 完整流程（抓取 + 建站 + 提交 + 推送）
   python scripts/update.py --no-push      # 只到提交，不推送（先本地看看效果）
   python scripts/update.py --site-only    # 不抓数据，只重建站点（改了模板后用）
+  python scripts/update.py --publish-only # 同上，语义更明确：把已生成的报告补发出去
   python scripts/update.py --channel zhihu  # 只更新某一个渠道
 
 注意：
@@ -54,7 +55,8 @@ def latest_batch():
 def main():
     ap = argparse.ArgumentParser(description='一键更新热点报告并发布')
     ap.add_argument('--no-push', action='store_true', help='只提交，不推送')
-    ap.add_argument('--site-only', action='store_true', help='跳过抓取，只重建站点')
+    ap.add_argument('--site-only', '--publish-only', dest='site_only', action='store_true',
+                    help='跳过抓取，只重建站点并提交推送（补推已生成但没发布的报告时用）')
     ap.add_argument('--channel', default='all', help='bilibili,zhihu,github 或 all')
     args = ap.parse_args()
 

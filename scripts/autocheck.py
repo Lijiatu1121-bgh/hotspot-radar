@@ -6,6 +6,12 @@
   这一周就漏了，而且不会有任何提示。这个脚本放在「启动」文件夹里，每次开机检查一次：
   只有在确实超过 N 天没更新时才动手，按周正常跑的情况下它永远不会触发，不重复抓取。
 
+两种「该干活」的情形，处理方式不同：
+  · 数据过期（≥ N 天）      → 完整更新：抓取 + 建站 + 推送
+  · 有报告但没发布出去      → 只补发布：不重新抓取，直接建站 + 提交 + 推送
+  第二种是补漏用的。生成（run_all.py）和发布（update.py）是两件事，只跑了前者的话
+  报告会一直躺在本地，站点停在旧数据上，看起来却「像刚更新过」。
+
 设计取舍：
   · 开机后网络往往还没就绪，所以先做连通性探测，失败则退避重试（最多 5 次 / 每次 30 秒）
   · 用锁文件避免计划任务和开机自检同时跑
@@ -27,6 +33,45 @@ def log(msg):
     line = f'[{datetime.datetime.now():%Y-%m-%d %H:%M:%S}] {msg}\n'
     with open(LOG, 'a', encoding='utf-8') as f:
         f.write(line)
+
+
+def gitq(*args, timeout=120):
+    """跑一条 git 命令，返回 (退出码, 标准输出)。git 不存在时给 (1, '')。"""
+    try:
+        r = subprocess.run(['git', *args], cwd=ROOT, capture_output=True,
+                           text=True, encoding='utf-8', errors='replace',
+                           timeout=timeout)
+        return r.returncode, (r.stdout or '').strip()
+    except Exception:
+        return 1, ''
+
+
+def unpublished(batch):
+    """最新批次是否只停在本地、还没真正发布出去。返回原因列表，空列表表示已发布。
+
+    为什么必须单独判断：
+      这里原来只看「本地最新批次目录」，于是「生成了但没推送」和「真没新数据」
+      被当成同一件事。结果是自检一直判定「刚更新过，跳过」，站点却停在旧批次上，
+      而且只要不手动跑 update.py 就永远不会自愈。实测已发生两次（11-20、11-27）。
+      所以额外查三件事：批次目录进没进 git、docs 里有没有对应产物、有没有未推送的提交。
+    """
+    if not batch:
+        return []
+    why = []
+    for ch in ('bilibili', 'zhihu', 'github'):
+        if not os.path.isdir(os.path.join(ROOT, ch, 'reports', batch)):
+            continue
+        if gitq('ls-files', '--error-unmatch', f'{ch}/reports/{batch}')[0] != 0:
+            why.append(f'{ch} 报告未提交')
+        if not os.path.isdir(os.path.join(ROOT, 'docs', ch, batch)):
+            why.append(f'{ch} 站点未生成')
+
+    # 「已提交但没推」需要知道远端真实位置，先尽力拉一次；拉不到就按本地引用判，宁可漏判不漏推
+    gitq('fetch', 'origin', '-q', timeout=90)
+    code, out = gitq('rev-list', '--count', 'origin/main..HEAD')
+    if code == 0 and out.isdigit() and int(out) > 0:
+        why.append(f'有 {out} 个提交未推送')
+    return why
 
 
 def latest_batch():
@@ -75,15 +120,20 @@ def main():
     batch, bdate = latest_batch()
     if bdate is None:
         log(f'没有找到历史报告，直接执行首次更新（batch={batch}）')
-        need = True
-        days = None
+        mode = 'full'
     else:
         days = (datetime.date.today() - bdate).days
-        need = days >= MIN_DAYS
-        log(f'最新批次 {batch}，距今 {days} 天，阈值 {MIN_DAYS} 天 → {"需要更新" if need else "跳过"}')
-
-    if not need:
-        return 0
+        if days >= MIN_DAYS:
+            mode = 'full'
+            log(f'最新批次 {batch}，距今 {days} 天，阈值 {MIN_DAYS} 天 → 需要更新')
+        else:
+            pending = unpublished(batch)
+            if not pending:
+                log(f'最新批次 {batch}，距今 {days} 天，阈值 {MIN_DAYS} 天 → 跳过')
+                return 0
+            mode = 'publish'
+            log(f'最新批次 {batch}，距今 {days} 天不到阈值，但没发布出去'
+                f'（{"；".join(pending)}）→ 只补发布，不重复抓取')
 
     # 等网络就绪再跑，避免开机瞬间抓取全失败
     for i in range(NET_RETRIES):
@@ -96,25 +146,28 @@ def main():
         return 1
 
     open(LOCK, 'w').close()
+    label = '补发布' if mode == 'publish' else '自动更新'
+    cmd = [sys.executable, os.path.join(ROOT, 'scripts', 'update.py')]
+    if mode == 'publish':
+        cmd.append('--publish-only')          # 不重复抓取，只把已有报告建站、提交、推送
     try:
-        log('开始自动更新…')
+        log(f'开始{label}…')
         r = subprocess.run(
-            [sys.executable, os.path.join(ROOT, 'scripts', 'update.py')],
-            cwd=ROOT, capture_output=True, text=True,
+            cmd, cwd=ROOT, capture_output=True, text=True,
             encoding='utf-8', errors='replace', timeout=1800)
         tail = (r.stdout or '').strip().splitlines()[-15:]
         for line in tail:
             log('  ' + line)
         if r.returncode == 0:
-            log('自动更新完成')
+            log(f'{label}完成')
             return 0
-        log(f'自动更新失败，退出码 {r.returncode}：{(r.stderr or "")[:300]}')
+        log(f'{label}失败，退出码 {r.returncode}：{(r.stderr or "")[:300]}')
         return 1
     except subprocess.TimeoutExpired:
-        log('自动更新超时（>30 分钟），已放弃')
+        log(f'{label}超时（>30 分钟），已放弃')
         return 1
     except Exception as e:
-        log(f'自动更新异常：{e}')
+        log(f'{label}异常：{e}')
         return 1
     finally:
         try:
