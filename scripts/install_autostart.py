@@ -4,6 +4,7 @@
 装的是什么：在 Windows 启动文件夹里放一个 .vbs，开机时静默调用 scripts/autocheck.py。
   · 只有当距上次更新超过 7 天时才会真正抓取，按周正常运行的情况下它不会被触发
   · 用 VBS 是为了不弹黑窗口；用 UTF-16 保存是为了让中文路径正确
+  · VBS 会自寻址：仓库文件夹被改名后，它能在上级目录里重新找到自己，不必重装
 
 用法：
   python scripts/install_autostart.py --install     # 安装
@@ -38,15 +39,55 @@ def find_python():
 
 
 def vbs_content():
+    """生成 VBS 内容：先试记录路径，找不到就去上级目录里找真正的仓库。
+
+    为什么不能写死路径：
+      这个脚本装在启动文件夹里，路径一写死，仓库文件夹一改名（或搬到别的盘）它就
+      静默失效——文件开头是 On Error Resume Next，连报错都不会留下。
+      实测：把「B站热点」改名成「热点」后，原版 VBS 会一声不响地永远不再自检，
+      而日志里只会留下「上次更新距今 N 天」，看不出是启动项坏了。
+      所以加一层自寻址：按上级目录逐个看，谁下面有 scripts\\autocheck.py 就是它。
+    """
     py = find_python()
-    chk = os.path.join(ROOT, 'scripts', 'autocheck.py')
-    # VBScript 里双引号要写成两个双引号
-    cmd = f'""{py}"" ""{chk}""'
-    return (
-        'Set sh = CreateObject("WScript.Shell")\r\n'
-        f'sh.CurrentDirectory = "{ROOT}"\r\n'
-        f'sh.Run {cmd}, 0, False\r\n'
-    )
+    # 上级目录本身 + 再上一层，覆盖「改名」和「往上挪一级」两种情况
+    cands = []
+    for c in (os.path.dirname(ROOT), os.path.dirname(os.path.dirname(ROOT))):
+        if c and c not in cands:
+            cands.append(c)
+    arr = ', '.join('"%s"' % c for c in cands)
+    lines = [
+        "' hotspot-radar autocheck (silent; relocates itself if the folder was renamed)",
+        'On Error Resume Next',
+        'Dim fso, sh, root, base, f, py',
+        'Set fso = CreateObject("Scripting.FileSystemObject")',
+        'Set sh  = CreateObject("WScript.Shell")',
+        '',
+        "' 1) 安装时记录的路径",
+        'root = "%s"' % ROOT,
+        'If Not fso.FileExists(root & "\\scripts\\autocheck.py") Then root = ""',
+        '',
+        "' 2) 文件夹被改名/移动过：去上级目录里找带 scripts\\autocheck.py 的那一个",
+        'If root = "" Then',
+        '  For Each base In Array(%s)' % arr,
+        '    If fso.FolderExists(base) Then',
+        '      For Each f In fso.GetFolder(base).SubFolders',
+        '        If fso.FileExists(f.Path & "\\scripts\\autocheck.py") Then',
+        '          root = f.Path',
+        '          Exit For',
+        '        End If',
+        '      Next',
+        '    End If',
+        '    If root <> "" Then Exit For',
+        '  Next',
+        'End If',
+        'If root = "" Then WScript.Quit',
+        '',
+        'py = "%s"' % py,
+        'If Not fso.FileExists(py) Then py = "python"',
+        'sh.CurrentDirectory = root',
+        'sh.Run """" & py & """ """ & root & "\\scripts\\autocheck.py""", 0, False',
+    ]
+    return '\r\n'.join(lines) + '\r\n'
 
 
 def do_install():
