@@ -54,7 +54,10 @@ python scripts/update.py
 python scripts/update.py --no-push        # 只到提交，先在本地看效果
 python scripts/update.py --channel zhihu  # 只更新知乎这一个渠道
 python scripts/update.py --site-only      # 不抓数据，只重建站点（改了模板后用）
+python scripts/update.py --publish-only   # 同上，语义更明确：把已生成的报告补发出去
 ```
+
+> **生成 ≠ 发布**。`run_all.py` 只在本地写报告，`update.py` 才会建站并推送。只跑了前者的话，报告会一直躺在本地，线上站点仍是旧数据。补发的办法是 `--publish-only`（不重新抓取，直接建站+提交+推送）。
 
 ### 分开执行
 
@@ -104,7 +107,28 @@ python scripts/setup_schedule.py --remove         # 删除
 - 计划任务只在**电脑开机且已登录**时执行。周五没开机，那周就跳过，下次打开 `更新热点.bat` 手动补一次。
 - 自动推送依赖已保存的凭据。**第一次请手动推送一次**，让 Git Credential Manager 记住令牌；之后才能免密推送。否则任务会在 `git push` 那一步卡住。
 
-### 方式 3：只手动跑一条命令
+### 方式 3：开机自检（已安装，兜底用）
+
+前两种方式都有同一个漏洞：**触发时电脑是关的，那一周就漏了**。所以额外装了开机自检：每次开机检查一次，只有距上次更新超过 7 天才动手，按周正常跑的情况下永远不会触发、不重复抓取。
+
+```bash
+python scripts/install_autostart.py --status    # 查看是否已安装
+python scripts/install_autostart.py --install   # 安装
+python scripts/install_autostart.py --remove    # 卸载
+```
+
+原理是往启动文件夹放一个 `hotspot-radar-autocheck.vbs`（用 VBS 是为了不弹黑窗口），静默调用 `scripts/autocheck.py`。日志在 `logs/auto_update.log`，只记结果不弹窗——想看它有没有在工作，查这个文件即可。
+
+自检会区分两种情形：
+
+| 情形 | 动作 |
+| --- | --- |
+| 数据过期（≥7 天） | 完整更新：抓取 + 建站 + 推送 |
+| 有报告但没发布出去 | 只补发布：不重新抓取，直接建站 + 提交 + 推送 |
+
+第二种是补漏。生成和发布是两件事，只跑了 `run_all.py` 的话报告会留在本地，站点停在旧数据上。自检如果只看「本地有没有报告」，就会误判成「刚更新过」而一直跳过——这个坑实际踩过两次（11-20、11-27 批次），现在已修。
+
+### 方式 4：只手动跑一条命令
 
 ```bash
 python scripts/update.py
