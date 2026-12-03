@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知乎有价值议题分析报告 · 2026-11-27</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1a1a1a;line-height:1.68}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px 70px}
+header{background:linear-gradient(135deg,#0084FF,#4da3ff);color:#fff;border-radius:16px;padding:32px 30px;margin-bottom:22px}
+header h1{font-size:26px;margin-bottom:8px;letter-spacing:.5px}
+header p{opacity:.93;font-size:13.5px}
+.cards{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:24px}
+.card{flex:1;min-width:150px;background:#fff;border-radius:14px;padding:17px 18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card .n{font-size:25px;font-weight:800;color:#0084FF}
+.card .l{font-size:12.5px;color:#888;margin-top:3px;line-height:1.4}
+section{background:#fff;border-radius:14px;padding:26px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+section h2{font-size:18px;margin-bottom:4px}
+section h2 .num{color:#0084FF;margin-right:6px}
+section .desc{font-size:13px;color:#8a94a0;margin-bottom:16px}
+.chart{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid #f1f3f5;text-align:center}
+th{background:#fafbfc;color:#666;font-weight:600;font-size:12.5px}
+.note{background:#f0f7ff;border-left:4px solid #0084FF;border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;font-size:13.8px}
+.note b{color:#0066cc}
+.icard{border:1px solid #e8edf2;border-radius:12px;padding:18px 20px;margin-bottom:14px;background:#fff}
+.ihead{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.irank{flex:0 0 30px;font-size:15px;font-weight:800;color:#c8d3de;line-height:1.5}
+.ititle{font-size:15.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45}
+.ititle:hover{color:#0084FF}
+.imeta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:13px;font-size:12px}
+.pill{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11.5px;white-space:nowrap}
+.p-blue{background:#e8f3ff;color:#0066cc}
+.p-gray{background:#f0f2f5;color:#5c6b7a}
+.p-score{background:#eafaf0;color:#12864b;font-weight:700}
+.p-warn{background:#fff2e8;color:#c25b1a}
+.heat{color:#9aa5b1;font-size:11.5px}
+.iblock{background:#fafbfc;border-radius:9px;padding:12px 14px;margin-bottom:11px}
+.iblock p{font-size:13.5px;color:#33414f}
+.iquote{background:#f7fbff;border-radius:0 9px 9px 0;border-left:3px solid #9dc7ff;padding:11px 15px}
+.iquote p{font-size:12.8px;color:#5c6b7a;line-height:1.62}
+.ilabel{font-size:11.5px;font-weight:700;color:#8a94a0;letter-spacing:.4px;margin-bottom:6px;text-transform:uppercase}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:11px}
+.ilist{list-style:none;font-size:13px;color:#41505f}
+.ilist li{position:relative;padding-left:14px;margin:5px 0;line-height:1.55}
+.ilist li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#9dc7ff}
+.ifoot{font-size:11.5px;color:#9aa5b1;border-top:1px dashed #eaeff4;padding-top:9px}
+.ifoot b{color:#5c6b7a}
+.domcard{border-left:3px solid #0084FF;padding:2px 0 2px 14px;margin-bottom:16px}
+.domcard h4{font-size:14.5px;margin-bottom:5px}
+.domcard h4 span{font-weight:400;color:#8a94a0;font-size:12px;margin-left:6px}
+.domcard p{font-size:13px;color:#4a5a6a}
+.domcard .q{font-size:12.5px;color:#c25b1a;margin-top:6px}
+.tips li{margin:9px 0;list-style:none;padding-left:24px;position:relative;font-size:13.8px}
+.tips li:before{content:"▸";position:absolute;left:4px;color:#0084FF;font-weight:700}
+.mono{font-family:ui-monospace,Consolas,monospace;background:#f5f7f9;border-radius:5px;padding:1px 5px;font-size:12px}
+@media(max-width:640px){.igrid{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+
+<header>
+  <h1>知乎有价值议题分析报告</h1>
+  <p>抓取于 2026-11-27 09:22:58 · 热榜 30 条 + 知乎日报 4 条 ·
+  已剔除营销/八卦/情绪类 1 条，保留 22 条可分析议题 ·
+  全部来自公开接口，不涉及账号登录</p>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="n">22</div><div class="l">有价值议题<br>（筛后保留）</div></div>
+  <div class="card"><div class="n">27%</div><div class="l">热搜被剔除比例<br>（营销/八卦/情绪）</div></div>
+  <div class="card"><div class="n">46</div><div class="l">保留议题平均价值分<br>（满分 100）</div></div>
+  <div class="card"><div class="n">9</div><div class="l">覆盖知识领域</div></div>
+</div>
+
+<section>
+  <h2><span class="num">1</span>先剔除：这 8 条为什么不算「有价值」</h2>
+  <div class="desc">热榜是流量榜，不是知识榜。剔除分两道：<b>硬剔除</b>（规则命中营销/八卦/情绪/琐事）、<b>软剔除</b>（价值分不足 30，虽不低俗但拆不出可验证的东西）。每条都标了依据，可逐条复核——如果你觉得某条被误杀，说明规则该调。</div>
+
+  <div style="font-size:12.5px;font-weight:700;color:#8a94a0;margin:14px 0 6px;letter-spacing:.4px">硬剔除 · 1 条</div>
+  <table>
+    <tr><th style="text-align:left">被剔除条目</th><th style="width:110px">判定</th><th style="text-align:left;width:34%">触发词</th></tr>
+    <tr><td style="text-align:left;color:#666">网友爆料小米YU7车型前视摄像头集中故障，行车录像无法录制，前向防碰撞失效，是批</td><td><span class="pill p-warn">娱乐八卦</span></td><td style="text-align:left;color:#aaa;font-size:12px">爆料</td></tr>
+  </table>
+
+  <div style="font-size:12.5px;font-weight:700;color:#8a94a0;margin:16px 0 6px;letter-spacing:.4px">软剔除 · 7 条</div>
+  <table>
+    <tr><th style="text-align:left">被剔除条目</th><th style="width:110px">判定</th><th style="text-align:left;width:34%">原因</th></tr>
+    <tr><td style="text-align:left;color:#666">网飞版《三体》第二季预告曝光，定档 2027 年 1 月 14 日，你在本季里最</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">28 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr><tr><td style="text-align:left;color:#666">手里的燃油车开了15W公里，手里有二十多万闲钱，是否有必要换新能源？</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">24 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr><tr><td style="text-align:left;color:#666">《复仇者联盟 5》首个幕后特辑小罗伯特·唐尼出镜，从钢铁侠到毁灭博士，漫威为何一</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">22 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr><tr><td style="text-align:left;color:#666">放下和放弃到底有什么本质上的区别？</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">21 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr><tr><td style="text-align:left;color:#666">《后会友期》让许飞厉娜对质，却始终没厘清消息传递的关键环节，节目为何回避传话人的</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">19 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr><tr><td style="text-align:left;color:#666">睡虎地秦简中记录了大量基层小吏的日常工作，先秦普通官吏的一天，到底和我们想象中有</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">19 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr><tr><td style="text-align:left;color:#666">你会不会在酒店里用餐?</td><td><span class="pill p-warn">价值分不足</span></td><td style="text-align:left;color:#aaa;font-size:12px">13 分 · 归类「未归类」但缺乏可验证的知识底盘</td></tr>
+  </table>
+
+  <div class="note">💡 <b>判定标准（写在前面，避免黑箱）：</b>
+    营销导购 = 指向购买行为；娱乐八卦 = 讨论对象是明星私生活或影视剧情；
+    情感树洞 = 无可验证事实、只讨论个人感受；生活琐事 = 经验性日常，无知识增量。
+    四类共同点：<b>看完之后你无法获得任何可迁移的判断力</b>。
+    软剔除则是「有讨论、但讨论不出硬东西」——留着会稀释报告价值。</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>热度 ≠ 价值：一张图看清</h2>
+  <div class="desc">横轴是<b>热度排名</b>（左冷右热），纵轴是<b>价值分</b>，点越大表示回答越多（争论越激烈）。两条虚线是中位分割线，把议题分成四个象限。</div>
+  <div class="chart"><svg width="680" height="380" viewBox="0 0 680 380" style="max-width:100%"><line x1="54" y1="334" x2="658" y2="334" stroke="#eef0f2"/><text x="46" y="334" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#9aa5b1">0</text><line x1="54" y1="256" x2="658" y2="256" stroke="#eef0f2"/><text x="46" y="256" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#9aa5b1">25</text><line x1="54" y1="178" x2="658" y2="178" stroke="#eef0f2"/><text x="46" y="178" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#9aa5b1">50</text><line x1="54" y1="100" x2="658" y2="100" stroke="#eef0f2"/><text x="46" y="100" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#9aa5b1">75</text><line x1="54" y1="22" x2="658" y2="22" stroke="#eef0f2"/><text x="46" y="22" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#9aa5b1">100</text><line x1="54" y1="190" x2="658" y2="190" stroke="#b9c6d3" stroke-dasharray="5 4"/><line x1="356" y1="22" x2="356" y2="334" stroke="#b9c6d3" stroke-dasharray="5 4"/><text x="64" y="36" text-anchor="start" font-size="11.5" font-weight="700" fill="#1a7f37" opacity="0.72">冷门但有料 · 套利区</text><text x="648" y="36" text-anchor="end" font-size="11.5" font-weight="700" fill="#0066cc" opacity="0.72">又热又有料</text><text x="64" y="326" text-anchor="start" font-size="11.5" font-weight="700" fill="#9aa5b1" opacity="0.72">冷且空</text><text x="648" y="326" text-anchor="end" font-size="11.5" font-weight="700" fill="#c25b1a" opacity="0.72">热但空</text><circle cx="342" cy="112" r="7.2" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="232" cy="144" r="6.4" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="205" cy="147" r="7.1" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="507" cy="153" r="5.8" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="534" cy="162" r="6.0" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="452" cy="162" r="5.3" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="589" cy="181" r="5.5" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="480" cy="181" r="5.4" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="644" cy="184" r="6.5" fill="#0084FF" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="370" cy="190" r="5.2" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="287" cy="190" r="5.2" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="425" cy="200" r="5.2" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="397" cy="200" r="5.4" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="68" cy="203" r="10.1" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="95" cy="209" r="5.6" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="260" cy="212" r="5.2" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="123" cy="212" r="5.2" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="150" cy="215" r="5.7" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="315" cy="219" r="6.4" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="178" cy="228" r="5.2" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="562" cy="231" r="5.5" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><circle cx="617" cy="237" r="5.8" fill="#C9D6E3" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/><text x="342" y="101" text-anchor="middle" font-size="9.5" fill="#37474f">如何看待网警通报有人</text><text x="232" y="133" text-anchor="middle" font-size="9.5" fill="#37474f">如何看待普京在深圳下</text><text x="205" y="149" text-anchor="middle" font-size="9.5" fill="#37474f">业主搜索发现有 Wi</text><text x="644" y="173" text-anchor="middle" font-size="9.5" fill="#37474f">U17世界杯男足小组</text><text x="617" y="226" text-anchor="middle" font-size="9.5" fill="#37474f">巴基斯坦航天员随神舟</text><text x="356" y="372" text-anchor="middle" font-size="11" fill="#9aa5b1">热度排名（左冷 → 右热）</text><text x="14" y="30" font-size="11" fill="#9aa5b1">价值分</text></svg></div>
+  <div class="note">💡 <b>四个象限怎么用：</b>
+    <b>右上（又热又有料）</b>——当天就该做，有流量也有信息增量；
+    <b>右下（热但空）</b>——传播广但拆开是空的，跟风只会消耗信任；
+    <b>左上（冷门但有料）</b>——<b>这才是内容创作者的套利空间</b>，竞争小、信息增量大；
+    <b>左下（冷且空）</b>——直接跳过。
+    本期典型的「热但空」：巴基斯坦航天员随神舟二十四号进驻天宫，是…；沈阳最帅保洁大叔宣布辞职，如何评价他的选…；如何评价DeepSeek网页和App端开…
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>价值议题分布在哪些领域</h2>
+  <div class="desc">按每个领域的平均价值分排序（括号内为该领域议题数）。分数越高，说明该领域的议题越「可拆、可验证、可延展」。</div>
+  <div class="chart"><svg width="620" height="315" viewBox="0 0 620 315" style="max-width:100%"><g transform="translate(0,0)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">未归类（7）</text><rect x="150" y="4" width="230" height="18" rx="3" fill="#0084FF"/><text x="387" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">38.9 分</text></g><g transform="translate(0,35)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">科学与工程（4）</text><rect x="150" y="4" width="279" height="18" rx="3" fill="#0084FF"/><text x="436" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">47.2 分</text></g><g transform="translate(0,70)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">产业与公司（3）</text><rect x="150" y="4" width="237" height="18" rx="3" fill="#0084FF"/><text x="394" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">40.0 分</text></g><g transform="translate(0,105)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">教育与成长（2）</text><rect x="150" y="4" width="349" height="18" rx="3" fill="#0084FF"/><text x="506" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">59.0 分</text></g><g transform="translate(0,140)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">互联网产品与平台（2）</text><rect x="150" y="4" width="243" height="18" rx="3" fill="#0084FF"/><text x="400" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">41.0 分</text></g><g transform="translate(0,175)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">政策与法律（1）</text><rect x="150" y="4" width="420" height="18" rx="3" fill="#0084FF"/><text x="577" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">71.0 分</text></g><g transform="translate(0,210)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">国际与时事（1）</text><rect x="150" y="4" width="361" height="18" rx="3" fill="#0084FF"/><text x="518" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">61.0 分</text></g><g transform="translate(0,245)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">职场与组织（1）</text><rect x="150" y="4" width="325" height="18" rx="3" fill="#0084FF"/><text x="482" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">55.0 分</text></g><g transform="translate(0,280)"><text x="0" y="13.0" dominant-baseline="middle" font-size="12.5" fill="#333">文化艺术（1）</text><rect x="150" y="4" width="290" height="18" rx="3" fill="#0084FF"/><text x="447" y="13.0" dominant-baseline="middle" font-size="11.5" fill="#777">49.0 分</text></g></svg></div>
+  <div class="note">💡 <b>判断：</b>数量多 ≠ 值得做。某个领域条数多但均分低，说明它只是当天热闹；
+    条数少但均分高的领域，往往是<b>当天的真问题被埋没在热搜尾部</b>。</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>逐条拆解：本期最值得做的 10 条</h2>
+  <div class="desc">每条给出「知识内核 → 分析视角 → 论证方式 → 必答问题」。这不是摘要，是拆解路径：照着这几步走，内容才有信息增量。</div>
+  
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">01</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2108999091560641994" target="_blank">如何看待网警通报有人针对华为、鸿蒙、问界发布数百条不实评论，捏造“千亿营销”虚假信息被行政处罚？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">政策与法律</span>
+    <span class="pill p-gray">价值判断</span>
+    <span class="pill p-score">价值 71 分</span>
+    <span class="heat">🔥 105 万热度 · 269 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>如题。 来源：网警公开典型案例：一网民针对华为手机 / 鸿蒙 / 问界持续发布数百条不实评论、捏造“千亿营销”等虚假信息，已被行政处罚</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>政策法律议题要区分「立法 intent、条文表述、执行现实」三层。争论常发生在第一层（该不该），但实际影响取决于第三层（怎么执行、谁被罚过）。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>立法目的与利益平衡</li><li>条文的具体构成要件</li><li>执法与司法实践中的真实尺度</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>条文原文怎么写的？构成要件是什么？</li><li>有没有已生效的判例/处罚案例？实际尺度比条文宽还是严？</li><li>谁受益、谁承担成本？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先明确评价坐标系（效率 / 公平 / 长期），否则各说各话。　<b>命中依据：</b>处罚
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">02</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2109257162182452041" target="_blank">如何看待普京在深圳下榻期间喜欢上酒店粤菜，离店前还特意打包带上飞机？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">国际与时事</span>
+    <span class="pill p-gray">价值判断</span>
+    <span class="pill p-score">价值 61 分</span>
+    <span class="heat">🔥 95 万热度 · 165 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>APEC会议周期间，俄罗斯总统普京下榻深圳康莱德酒店。11月25日，深视新闻记者来到康莱德酒店探访。据酒店总经理卡特介绍，普京在离店前留下了亲笔签名，并说“谢谢”。 酒店总经理卡特向记者回忆了俄罗斯总统普京一行离店时的场景：“总统先生身边有翻译，他自己本身可以…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>国际议题的可分析部分在「各方利益诉求 + 约束条件 + 可执行空间」，而不是立场表态。判断一条新闻的信息量，看它是否给出了各方的成本收益。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>各方核心诉求与底线</li><li>国内政治约束</li><li>可执行的交换条件</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>各方最想要什么、最不能让什么？</li><li>这次会晤/冲突改变了什么具体条件（关税、产能、航道）？</li><li>哪些是姿态，哪些是可落地的安排？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先明确评价坐标系（效率 / 公平 / 长期），否则各说各话。　<b>命中依据：</b>总统、APEC
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">03</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2108982413300864900" target="_blank">业主搜索发现有 WiFi 名诅咒自家 8 岁孩子，怀疑是楼下邻居所为，该如何合法维权？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">教育与成长</span>
+    <span class="pill p-gray">泛讨论</span>
+    <span class="pill p-score">价值 60 分</span>
+    <span class="heat">🔥 93 万热度 · 250 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>去年4月，杨先生花700万在杭州买了一套房子。杨先生家住701室，有一个8岁的孩子，目前读二年级。当初选择这里，也是为了孩子能获得更好的教育资源。最近他搜到家附近的一个WiFi，名称为“701小孩替人挡灾”。杨先生怀疑是楼下邻居所为，起因是前段时间的一起噪音纠…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>教育议题要分清「个体策略」和「系统约束」。个体最优（多刷题、选热门专业）在系统层面会自我抵消（内卷），这是这类讨论最常见的逻辑陷阱。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>个体理性 vs 集体非理性</li><li>信号功能（学历作为筛选信号）</li><li>供需与回报周期</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这条建议对个体成立，还是对系统成立？两者冲突吗？</li><li>回报周期多长？期间供需会不会反转？</li><li>它是在提升能力，还是只提升信号？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先补事实缺口，再下判断。　<b>命中依据：</b>孩子
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">04</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2108924693923341664" target="_blank">高中生武术比赛滑倒尝试鲤鱼打挺失败仍获亚军，官方称仅 3 人参赛无违规，该结果是否合理？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">教育与成长</span>
+    <span class="pill p-gray">事实核验</span>
+    <span class="pill p-score">价值 58 分</span>
+    <span class="heat">🔥 168 万热度 · 102 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>据新京报我们视频报道，近日，在内蒙古包头市举办的2026年内蒙古自治区中学生武术锦标赛上，一段乌兰察布市某高中学生张某某的南棍参赛视频在网络广泛传播，随之引发争议。 比赛开场时，张某某因动作不协调意外滑倒，随后尝试“鲤鱼打挺”也未成功，但仍乐观完成后续表演，打…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>教育议题要分清「个体策略」和「系统约束」。个体最优（多刷题、选热门专业）在系统层面会自我抵消（内卷），这是这类讨论最常见的逻辑陷阱。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>个体理性 vs 集体非理性</li><li>信号功能（学历作为筛选信号）</li><li>供需与回报周期</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这条建议对个体成立，还是对系统成立？两者冲突吗？</li><li>回报周期多长？期间供需会不会反转？</li><li>它是在提升能力，还是只提升信号？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先定口径再给数，口径不清时明确说「无法判断」。　<b>命中依据：</b>教育、学生、学校
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">05</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2107954937695163825" target="_blank">东北人好像比别的地方更痴迷于始祖鸟、可隆、迪桑特这些高价低性价比运动服饰，为什么会这样？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">科学与工程</span>
+    <span class="pill p-gray">因果追问</span>
+    <span class="pill p-score">价值 55 分</span>
+    <span class="heat">🔥 187 万热度 · 120 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>在长春欧亚卖场，迪桑特年销过亿全国第一，始祖鸟、斐乐均超5000万，可隆增速迅猛。供给端的集中投入，让这些品牌在东北的可见度和可得性远高于许多经济发达地区。‌￼‌￼长春、佳木斯这些地方始祖鸟、可隆消费高，商场也经常发破亿的海报。 为什么东北人会比其他地方的消费…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>科学议题的黄金标准是「机制能否被量化验证」。好的科普不是解释名词，而是给出可检验的因果链和数量级估算。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>第一性原理与守恒约束</li><li>数量级估算（费米估算）</li><li>实验证据强度</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这件事受哪个守恒律/基本约束限制？</li><li>数量级是多少？用日常经验能不能估出来？</li><li>结论来自实验、仿真还是推测？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先给机制，再给证据；忌用相关性冒充因果。　<b>命中依据：</b>为什么
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">06</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2109350965136705198" target="_blank">腾讯元宝被曝大裁员，不少加班一年的员工仍以「背星」绩效为由被裁，此类操作是否合规？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">职场与组织</span>
+    <span class="pill p-gray">事实核验</span>
+    <span class="pill p-score">价值 55 分</span>
+    <span class="heat">🔥 146 万热度 · 42 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>i黑马 近日，有业内人士爆料，称腾讯AI助手元宝团队正在经历大裁员。有员工提到，此前为了追赶AI项目的进度，团队曾降低门槛扩招，许多员工连续加班冲版本，周末也很少休息，但最终仍面临被优化的处境，部分离职员工被标注为“背星”绩效。 有匿名同事圈截图显示，一位同事…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>组织议题的底层是「信息传递成本 + 激励设计」。任何「取消某层管理」的讨论，都要先问：被取消的那层原本承担了什么信息职能。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>管理跨度与信息损耗</li><li>激励与考核的不匹配</li><li>技术对中间环节的替代率</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这一层管理原本解决什么问题？取消后由谁承接？</li><li>是技术提高了效率，还是把成本转移给了个人？</li><li>激励设计变了没有？没变的话，行为不会变。</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先定口径再给数，口径不清时明确说「无法判断」。　<b>命中依据：</b>员工、加班
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">07</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2109335761182876043" target="_blank">斯坦福学者与 AI 提出引力理论与量子力学统一的新理论，如何理解该事件？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">科学与工程</span>
+    <span class="pill p-gray">泛讨论</span>
+    <span class="pill p-score">价值 49 分</span>
+    <span class="heat">🔥 277 万热度 · 61 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>这篇论文的目标直指百年来物理学最宏大的未解之谜：让爱因斯坦的引力理论和量子力学在同一个数学框架下自洽共存。 在常规的微扰量子引力研究中，把引力子当作普通粒子在平直时空里计算时，高能循环相互作用会出现严重的紫外无穷大发散，导致理论失去预测能力。 弦理论选择用一维…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>科学议题的黄金标准是「机制能否被量化验证」。好的科普不是解释名词，而是给出可检验的因果链和数量级估算。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>第一性原理与守恒约束</li><li>数量级估算（费米估算）</li><li>实验证据强度</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这件事受哪个守恒律/基本约束限制？</li><li>数量级是多少？用日常经验能不能估出来？</li><li>结论来自实验、仿真还是推测？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先补事实缺口，再下判断。　<b>命中依据：</b>量子
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">08</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2108646975482454437" target="_blank">如何看待寰球华人「中国梦·深圳杯」诗词楹联征稿一等奖《念奴娇·华为前董事长孙亚芳颂》？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">文化艺术</span>
+    <span class="pill p-gray">价值判断</span>
+    <span class="pill p-score">价值 49 分</span>
+    <span class="heat">🔥 151 万热度 · 44 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>一等奖1名 赵爱华（广东） 1530、念奴娇·华为前董事长孙亚芳颂 松湖如鉴，映霞飞万里，云涛重叠。碧水悠悠花不语，自有天机澄澈。竹影摇风，荷香带露，一洗尘心热。琼楼成画，几人曾记寒冽？ 回首初起华为，璇玑运掌，剑气凌蛾月。龙马精神凭信仰，铸就精魂如铁。松柏同…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>文化事件的争议往往不在「好不好」，而在「用哪套标准评」：技艺标准（水平够不够）、契约标准（承诺兑没兑现）、公众期待（名人该不该有额外义务）三者经常被混着用，所以永远吵不出结果。分析的第一步是把这三套标准分开。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>评价标准是谁定的、对谁负责</li><li>契约义务与职业伦理边界</li><li>公众人物的额外期待从哪来</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这件事该用技艺标准还是契约标准评？两套标准会得出不同结论吗？</li><li>观众付钱买的是什么？承诺与实际交付差在哪？</li><li>换成普通人做同样的事，还会被批评吗？如果不会，说明争的是身份而非行为。</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先明确评价坐标系（效率 / 公平 / 长期），否则各说各话。　<b>命中依据：</b>诗
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">09</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2109332098678879742" target="_blank">U17世界杯男足小组赛，中国U17男足 8-0 斐济U17男足，如何评价本场比赛？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">未归类</span>
+    <span class="pill p-gray">价值判断</span>
+    <span class="pill p-score">价值 48 分</span>
+    <span class="heat">🔥 1050 万热度 · 180 回答</span>
+  </div>
+  
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>这条议题没有命中既定知识域，需要人工判断它属于哪类问题；若无法归入任何「有可验证事实」的领域，大概率属于情绪话题。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>先确认事实基础</li><li>再确认争议点</li><li>最后看有没有可检验的证据</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>这条议题的事实基础是什么？</li><li>争论的双方各自成立的前提是什么？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先明确评价坐标系（效率 / 公平 / 长期），否则各说各话。　<b>命中依据：</b>—
+  </div>
+</div>
+<div class="icard">
+  <div class="ihead">
+    <span class="irank">10</span>
+    <a class="ititle" href="https://www.zhihu.com/question/2108965316487295292" target="_blank">斗鱼及陈少杰被执行超 1.9 亿，从巅峰到接连踩雷，斗鱼这些年衰落的核心原因是什么？</a>
+  </div>
+  <div class="imeta">
+    <span class="pill p-blue">产业与公司</span>
+    <span class="pill p-gray">因果追问</span>
+    <span class="pill p-score">价值 46 分</span>
+    <span class="heat">🔥 115 万热度 · 28 回答</span>
+  </div>
+  <div class="iblock iquote">
+    <div class="ilabel">这条在说什么（知乎原文摘要）</div>
+    <p>11月25日消息，近日，斗鱼关联公司武汉斗鱼网络科技有限公司、创始人陈少杰新增1则被执行人信息，执行标的1.9亿余元人民币，执行法院为都江堰市人民法院。该公司成立于2015年5月，法定代表人为高杰，注册资本约2234万元人民币，经营范围包括计算机、网络科技领域…</p>
+  </div>
+  <div class="iblock">
+    <div class="ilabel">知识内核 · 这类问题该怎么看</div>
+    <p>公司议题要看「收入结构 + 成本结构 + 竞争位势」三件事。单季数字是噪声，结构性变化（毛利趋势、客户集中度、产能投放节奏）才是信号。</p>
+  </div>
+  <div class="igrid">
+    <div>
+      <div class="ilabel">要拆这条，得用这些视角</div>
+      <ul class="ilist"><li>收入构成与增长来源</li><li>成本与毛利驱动因素</li><li>竞争格局与替代威胁</li></ul>
+    </div>
+    <div>
+      <div class="ilabel">做内容必须回答的问题</div>
+      <ul class="ilist"><li>增长来自量、价，还是一次性因素？可持续吗？</li><li>毛利变化是成本端还是价格战导致的？</li><li>这个决策反映的是行业周期，还是这家公司的特定处境？</li></ul>
+    </div>
+  </div>
+  <div class="ifoot">
+    <b>论证方式：</b>先给机制，再给证据；忌用相关性冒充因果。　<b>命中依据：</b>公司
+  </div>
+</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>其余有价值议题（简表）</h2>
+  <div class="desc">价值分达标但未进前 10，可作为备选选题池。</div>
+  <table>
+    <tr><th style="text-align:left">议题</th><th style="width:130px">领域</th><th style="width:90px">争议类型</th><th style="width:70px">价值分</th><th style="width:100px">热度</th></tr>
+    <tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2047718336063189639" target="_blank" style="color:#0084FF;text-decoration:none">为什么2026年《步步惊心》的口碑反转，若曦遭群嘲？</a></td><td>科学与工程</td><td>因果追问</td><td><b>46</b></td><td>101 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2109411707877695723" target="_blank" style="color:#0084FF;text-decoration:none">如何评价DeepSeek网页和App端开始展示消耗额度？</a></td><td>互联网产品与平台</td><td>价值判断</td><td><b>43</b></td><td>135 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2108960337538164548" target="_blank" style="color:#0084FF;text-decoration:none">如何评价极客湾发布的手机影像大横评视频？</a></td><td>未归类</td><td>价值判断</td><td><b>43</b></td><td>116 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2107406132625069628" target="_blank" style="color:#0084FF;text-decoration:none">如果一个月给你8000，但办公室永远只有你一个人，连说话的人都没有，你能坚持</a></td><td>未归类</td><td>事实核验</td><td><b>42</b></td><td>70 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2108699823377589259" target="_blank" style="color:#0084FF;text-decoration:none">厦航年利润7亿人民币，现在却突然订了74亿美元波音飞机，相当70 年利润，这</a></td><td>产业与公司</td><td>泛讨论</td><td><b>40</b></td><td>80 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2107039915577971243" target="_blank" style="color:#0084FF;text-decoration:none">如何看待高校校园 App 泛滥现象？智慧校园为何反而成了学生的手机负担？</a></td><td>互联网产品与平台</td><td>因果追问</td><td><b>39</b></td><td>97 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2105414811802661393" target="_blank" style="color:#0084FF;text-decoration:none">看了GEN第二场，感觉上单VN是版本陷阱，世界赛的VN好像都没赢，GEN为什</a></td><td>科学与工程</td><td>因果追问</td><td><b>39</b></td><td>87 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2108516163269439800" target="_blank" style="color:#0084FF;text-decoration:none">网红甲亢哥百米跑出 10.35 秒，前 15 米加速度比博尔特还快，这一成绩</a></td><td>未归类</td><td>泛讨论</td><td><b>38</b></td><td>87 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2109295438058870508" target="_blank" style="color:#0084FF;text-decoration:none">魏建军直言很多车企靠国家补贴生存，拿到的补贴比车企盈利还多，该说法有依据吗？</a></td><td>未归类</td><td>泛讨论</td><td><b>37</b></td><td>104 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2106894072740894629" target="_blank" style="color:#0084FF;text-decoration:none">长鑫科技将回购金额上限从20亿元上调至50亿元，释放了什么信号？</a></td><td>产业与公司</td><td>泛讨论</td><td><b>34</b></td><td>88 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2109025597510739022" target="_blank" style="color:#0084FF;text-decoration:none">沈阳最帅保洁大叔宣布辞职，如何评价他的选择？他接下来可能会去干什么？</a></td><td>未归类</td><td>价值判断</td><td><b>33</b></td><td>189 万热度</td></tr><tr><td style="text-align:left"><a href="https://www.zhihu.com/question/2108915782302421410" target="_blank" style="color:#0084FF;text-decoration:none">巴基斯坦航天员随神舟二十四号进驻天宫，是否预示着美国、日本或者其他国家航天员</a></td><td>未归类</td><td>事实核验</td><td><b>31</b></td><td>300 万热度</td></tr>
+  </table>
+</section>
+<section>
+  <h2><span class="num">6</span>领域级洞察：每个领域本期在问什么</h2>
+  <div class="desc">把同一领域的议题放在一起看，会发现它们共享同一个知识缺口。这才是「热点背后的东西」。</div>
+  <div class="domcard">
+    <h4>未归类<span>本期 7 条 · 均分 39 · 代表议题「U17世界杯男足小组赛，中国U17男足 8-0 斐济」</span></h4>
+    <p></p>
+    <div class="q">⚑ 该领域本期最该回答的问题：</div>
+  </div><div class="domcard">
+    <h4>科学与工程<span>本期 4 条 · 均分 47 · 代表议题「东北人好像比别的地方更痴迷于始祖鸟、可隆、迪桑特这些」</span></h4>
+    <p>科学议题的黄金标准是「机制能否被量化验证」。好的科普不是解释名词，而是给出可检验的因果链和数量级估算。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：这件事受哪个守恒律/基本约束限制？</div>
+  </div><div class="domcard">
+    <h4>产业与公司<span>本期 3 条 · 均分 40 · 代表议题「斗鱼及陈少杰被执行超 1.9 亿，从巅峰到接连踩雷，」</span></h4>
+    <p>公司议题要看「收入结构 + 成本结构 + 竞争位势」三件事。单季数字是噪声，结构性变化（毛利趋势、客户集中度、产能投放节奏）才是信号。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：增长来自量、价，还是一次性因素？可持续吗？</div>
+  </div><div class="domcard">
+    <h4>教育与成长<span>本期 2 条 · 均分 59 · 代表议题「业主搜索发现有 WiFi 名诅咒自家 8 岁孩子，怀」</span></h4>
+    <p>教育议题要分清「个体策略」和「系统约束」。个体最优（多刷题、选热门专业）在系统层面会自我抵消（内卷），这是这类讨论最常见的逻辑陷阱。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：这条建议对个体成立，还是对系统成立？两者冲突吗？</div>
+  </div><div class="domcard">
+    <h4>互联网产品与平台<span>本期 2 条 · 均分 41 · 代表议题「如何评价DeepSeek网页和App端开始展示消耗额」</span></h4>
+    <p>产品议题的分析入口是「谁的用户、什么场景、替掉了谁的什么成本」。功能好坏是结果，背后是分发机制、留存机制与商业化压力三者的拉扯。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：这个功能/故障真正影响的是哪一类用户、哪个场景？</div>
+  </div><div class="domcard">
+    <h4>政策与法律<span>本期 1 条 · 均分 71 · 代表议题「如何看待网警通报有人针对华为、鸿蒙、问界发布数百条不」</span></h4>
+    <p>政策法律议题要区分「立法 intent、条文表述、执行现实」三层。争论常发生在第一层（该不该），但实际影响取决于第三层（怎么执行、谁被罚过）。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：条文原文怎么写的？构成要件是什么？</div>
+  </div><div class="domcard">
+    <h4>国际与时事<span>本期 1 条 · 均分 61 · 代表议题「如何看待普京在深圳下榻期间喜欢上酒店粤菜，离店前还特」</span></h4>
+    <p>国际议题的可分析部分在「各方利益诉求 + 约束条件 + 可执行空间」，而不是立场表态。判断一条新闻的信息量，看它是否给出了各方的成本收益。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：各方最想要什么、最不能让什么？</div>
+  </div><div class="domcard">
+    <h4>职场与组织<span>本期 1 条 · 均分 55 · 代表议题「腾讯元宝被曝大裁员，不少加班一年的员工仍以「背星」绩」</span></h4>
+    <p>组织议题的底层是「信息传递成本 + 激励设计」。任何「取消某层管理」的讨论，都要先问：被取消的那层原本承担了什么信息职能。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：这一层管理原本解决什么问题？取消后由谁承接？</div>
+  </div><div class="domcard">
+    <h4>文化艺术<span>本期 1 条 · 均分 49 · 代表议题「如何看待寰球华人「中国梦·深圳杯」诗词楹联征稿一等奖」</span></h4>
+    <p>文化事件的争议往往不在「好不好」，而在「用哪套标准评」：技艺标准（水平够不够）、契约标准（承诺兑没兑现）、公众期待（名人该不该有额外义务）三者经常被混着用，所以永远吵不出结果。分析的第一步是把这三套标准分开。</p>
+    <div class="q">⚑ 该领域本期最该回答的问题：这件事该用技艺标准还是契约标准评？两套标准会得出不同结论吗？</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">7</span>知乎日报补充（编辑精选，天然低营销）</h2>
+  <div class="desc">热榜是算法排序，日报是人工筛选。两者对照可以看出「大众关心什么」和「编辑认为什么值得读」的差。</div>
+  <table>
+    <tr><th style="text-align:left">标题</th><th style="width:130px">归类</th><th style="text-align:left;width:30%">作者/阅读</th></tr>
+    <tr><td style="text-align:left"><a href="https://daily.zhihu.com/story/9794273" target="_blank" style="color:#0084FF;text-decoration:none">能不能说一个「就是为了这点醋，才包了这顿饺子」的典型事例？</a></td><td>未归类</td><td style="text-align:left;color:#888;font-size:12px">文森特·凡喵 · 1 分钟阅读</td></tr><tr><td style="text-align:left"><a href="https://daily.zhihu.com/story/9794279" target="_blank" style="color:#0084FF;text-decoration:none">大运河江南段为何不直接取道太湖而要围着太湖绕个大弯？</a></td><td>未归类</td><td style="text-align:left;color:#888;font-size:12px">免渡河 · 1 分钟阅读</td></tr><tr><td style="text-align:left"><a href="https://daily.zhihu.com/story/9794282" target="_blank" style="color:#0084FF;text-decoration:none">想看看大家用Vibe Coding做了什么好玩的东西？</a></td><td>未归类</td><td style="text-align:left;color:#888;font-size:12px">佩奇 · 1 分钟阅读</td></tr><tr><td style="text-align:left"><a href="https://daily.zhihu.com/story/9794283" target="_blank" style="color:#0084FF;text-decoration:none">瞎扯 · 如何正确地吐槽</a></td><td>未归类</td><td style="text-align:left;color:#888;font-size:12px">VOL.4036</td></tr>
+  </table>
+  <div class="note">💡 <b>用法：</b>日报里命中「科学与工程 / 医学与健康 / 历史与人文」的条目，通常是可以长期做、不怕过期的选题；
+    热榜里的高价值条目则是「现在做就有时效红利」的选题。<b>两类交替发，账号既有流量又有厚度。</b></div>
+</section>
+
+<section>
+  <h2><span class="num">8</span>本期行动清单</h2>
+  <ul class="tips">
+    <li><b>今天就能做：</b>「如何看待网警通报有人针对华为、鸿蒙、问界发布数百条不」——它的价值分 71，属于价值判断型，
+        按「机制 → 证据 → 边界」三段写，别站队。</li>
+    <li><b>值得埋伏：</b>「如何看待网警通报有人针对华为、鸿蒙、问界发布数百条不」热度只有 105 万热度，但价值分 71——热度低意味着竞争小，信息增量大，适合做深度而非快讯。</li><li><b>值得埋伏：</b>「如何看待普京在深圳下榻期间喜欢上酒店粤菜，离店前还特」热度只有 95 万热度，但价值分 61——热度低意味着竞争小，信息增量大，适合做深度而非快讯。</li>
+    <li><b>不要碰：</b>娱乐八卦 类条目虽然热度高，但拆开后没有可验证的事实，
+        做这类内容短期有播放、长期掉粉。</li>
+    <li><b>建素材库：</b>把本期 9 个领域的「必答问题」抄进笔记，下次遇到同类热点直接套框架，
+        不用从零想角度。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>方法与局限（必读）</h2>
+  <div style="font-size:13px;color:#5c6b7a">
+    <p style="margin-bottom:8px"><b>数据口径：</b>热榜来自 <span class="mono">api.zhihu.com/topstory/hot-list</span>，固定 30 条，
+    是平台当下快照；日报来自 <span class="mono">news-at.zhihu.com/api/4/news/latest</span>，人工编辑筛选。两者都是公开接口，不含任何账号数据。</p>
+    <p style="margin-bottom:8px"><b>分类方法：</b>关键词命中式归类（12 个知识域 / 4 类排除规则），<b>属于启发式，不是语义理解</b>。
+    长句、反讽、隐喻容易误判，报告内已列出命中依据供复核。真正的语义级判断需要人工过一遍。</p>
+    <p style="margin-bottom:8px"><b>价值分含义：</b>100 分制，由知识密度（40）+ 讨论空间（30）+ 时效性（20）+ 可延展性（10）相加。
+    它衡量的是「这条议题能拆出多少可验证的东西」，<b>不代表内容一定火</b>。热度是平台给的，价值是自己判断的，两者不是一回事。</p>
+    <p><b>不做什么：</b>不做立场表态，不评价具体人物，不预测政治走向。本报告只提供分析路径。</p>
+  </div>
+</section>
+
+<div style="text-align:center;color:#b8c2cc;font-size:12px;margin-top:28px">
+  由 WorkBuddy 基于知乎公开接口生成 · 抓取时点 2026-11-27 09:22:58 · 分类为机器启发式判定，请结合人工判断
+</div>
+
+</div></body></html>
